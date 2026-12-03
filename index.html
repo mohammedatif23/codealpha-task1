@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRAME / Visual Archive — A curated photography collection</title>
+  <meta name="description" content="A curated visual collection of architecture, nature, portraits, travel and street photography.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#gallery">Skip to gallery</a>
+
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="#top" aria-label="Frame, Visual Archive — back to top">
+        <span class="brand__mark">Frame</span>
+        <span class="brand__sep" aria-hidden="true">/</span>
+        <span class="brand__sub">Visual Archive</span>
+      </a>
+
+      <nav class="nav" id="primary-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a href="#gallery">Discover</a></li>
+          <li><a href="#filters">Collections</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+
+      <p class="header-count" aria-hidden="true">
+        <span id="header-count">00 / 00</span> frames
+      </p>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+        <span class="menu-toggle__bar"></span>
+        <span class="menu-toggle__bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="eyebrow">A curated visual collection</p>
+
+        <h1 class="hero__title" id="hero-title">
+          Stories told <em>through</em> the&nbsp;lens.
+        </h1>
+
+        <div class="hero__aside">
+          <p class="hero__lede">
+            Five collections, one quiet obsession: light, structure and the people
+            who move through them. Browse the archive, filter by subject, and step
+            into any frame at full size.
+          </p>
+          <dl class="hero__stat">
+            <dt>Photographs</dt>
+            <dd id="hero-total">20</dd>
+          </dl>
+        </div>
+
+        <a class="scroll-cue" href="#filters">
+          <span class="scroll-cue__line" aria-hidden="true"></span>
+          Scroll
+        </a>
+      </div>
+    </section>
+
+    <!-- Filters + search -->
+    <section class="toolbar" id="filters" aria-label="Filter photographs">
+      <div class="toolbar__inner">
+        <div class="filters" id="filters-list" role="group" aria-label="Categories">
+          <button class="filter" type="button" data-category="all" aria-pressed="true">All <sup data-count="all">0</sup></button>
+          <button class="filter" type="button" data-category="architecture" aria-pressed="false">Architecture <sup data-count="architecture">0</sup></button>
+          <button class="filter" type="button" data-category="nature" aria-pressed="false">Nature <sup data-count="nature">0</sup></button>
+          <button class="filter" type="button" data-category="portraits" aria-pressed="false">Portraits <sup data-count="portraits">0</sup></button>
+          <button class="filter" type="button" data-category="travel" aria-pressed="false">Travel <sup data-count="travel">0</sup></button>
+          <button class="filter" type="button" data-category="street" aria-pressed="false">Street Photography <sup data-count="street">0</sup></button>
+        </div>
+
+        <label class="search">
+          <span class="visually-hidden">Search photographs by title or category</span>
+          <svg class="search__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input id="search" type="search" placeholder="Search the archive" autocomplete="off" spellcheck="false">
+        </label>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
+      <div class="section-head">
+        <h2 id="gallery-heading">Selected work</h2>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </div>
+
+      <ul class="gallery" id="gallery-grid"></ul>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty__title">Nothing here yet.</p>
+        <p class="empty__text">No photographs match your current filter or search.</p>
+        <button class="btn" id="reset-filters" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about" aria-labelledby="about-heading">
+      <div class="about__inner">
+        <h2 class="eyebrow" id="about-heading">About the archive</h2>
+        <p class="about__text">
+          Frame is an independent visual archive. Every photograph is chosen for
+          composition first, subject second, and arranged to be looked at slowly.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Frame <span>/ Visual Archive</span></p>
+        <p class="site-footer__desc">A curated collection of photographs across architecture, nature, portraits, travel and the street.</p>
+      </div>
+      <div class="site-footer__meta">
+        <a class="to-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <p class="site-footer__copy">© <span id="year">2026</span> Frame Visual Archive. Photography via Unsplash.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+    <button class="lb-btn lb-close" id="lb-close" type="button" aria-label="Close viewer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+    </button>
+
+    <div class="lightbox__frame">
+      <button class="lb-btn lb-prev" id="lb-prev" type="button" aria-label="Previous photograph">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 12H4M10 6l-6 6 6 6"/></svg>
+      </button>
+
+      <figure class="lightbox__figure" id="lb-figure">
+        <div class="lightbox__stage">
+          <img id="lb-image" class="is-loading" alt="">
+        </div>
+        <figcaption class="lightbox__caption">
+          <div>
+            <p class="lightbox__category" id="lb-category"></p>
+            <h3 class="lightbox__title" id="lb-title"></h3>
+          </div>
+          <p class="lightbox__counter" id="lb-counter" aria-live="polite"></p>
+        </figcaption>
+      </figure>
+
+      <button class="lb-btn lb-next" id="lb-next" type="button" aria-label="Next photograph">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
